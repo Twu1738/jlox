@@ -21,7 +21,7 @@ public class Lox {
         } else {
             runPrompt();
         }
-    } 
+    }
 
     private static void runFile(String path) throws IOException {
         byte[] bytes = Files.readAllBytes(Paths.get(path));
@@ -30,7 +30,8 @@ public class Lox {
         run(new String(bytes, Charset.defaultCharset()));
 
         // code 65 - input was bad
-        if (hadError) System.exit(65);
+        if (hadError)
+            System.exit(65);
     }
 
     private static void runPrompt() throws IOException {
@@ -38,12 +39,13 @@ public class Lox {
         // decodes the user input from bytes -> text
         InputStreamReader input = new InputStreamReader(System.in);
         BufferedReader reader = new BufferedReader(input);
-        
+
         // loops until the user presses Ctrl + D (readLine returns null)
         for (;;) {
             System.out.print("> ");
             String line = reader.readLine();
-            if (line == null) break;
+            if (line == null)
+                break;
             run(line);
             hadError = false;
         }
@@ -65,7 +67,7 @@ public class Lox {
 
     private static void report(int line, String where, String message) {
         System.err.println(
-            "[line" + line + "] Error" + where + ": " + message);
+                "[line" + line + "] Error" + where + ": " + message);
         hadError = true;
     }
 }
