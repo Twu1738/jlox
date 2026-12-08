@@ -7,7 +7,7 @@ Throughout this project I am going to be following the book: [Crafting Interpret
 ## Progress
 
 - [✅] Chapter 4: Scanning
-- [ ] Chapter 5: Representing Code
+- [✅] Chapter 5: Representing Code
 - [ ] Chapter 6: Parsing Expressions
 - [ ] Chapter 7: Evaluating Expressions
 - [ ] Chapter 8: Statements and State
