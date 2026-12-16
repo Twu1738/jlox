@@ -29,17 +29,38 @@ public class Parser {
 
     // challenge 1:
     // adds support for c style comma expressions
-    // comma → equality ( (",") equality)*
+    // comma → ternary ( (",") ternary)*
     private Expr comma() {
-        Expr expr = equality();
+        Expr expr = ternary();
         while (match(COMMA)) {
             Token operator = previous();
-            Expr right = equality();
+            Expr right = ternary();
 
             expr = new Expr.Binary(expr, operator, right);
         }
 
         return expr;
+    }
+
+    // challenge 2:
+    // adds support for ternary expressions
+    // ternary → equality ( "?" expression ":" ternary )? ;
+    private Expr ternary() {
+        Expr cond = equality();
+
+        if (match(QUESTION)) {
+            // allows any expression for the left
+            Expr left = expression();
+            if (match(COLON)) {
+                // allows ternary chaining
+                Expr right = ternary();
+                return new Expr.Ternary(cond, left, right);
+            } else {
+                throw error(peek(), "Expect ':'");
+            }
+        }
+
+        return cond;
     }
 
     // equality → comparison ( ( "!=" | "==" ) comparison )*
