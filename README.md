@@ -26,3 +26,16 @@ A **visitor** is just a class for one operation, and each method in it is how we
 This allows us to add new operations quickly without having to touch any of the type classes.
 
 However, it becomes a pain when adding new types as we would have to implement a new method for that type in every existing visitor.
+
+### How to connect Lox's dynamic typing and Java's static typing:
+
+We can represent Lox's values using java's "Object" class as every boxed type extends it and the object's type is checked at run time.
+
+This means that we can use "instanceof" to figure out whether "+" should add the two values together or concatenate them for example.
+
+| Lox type | Java representation |
+| -------- | ------------------- |
+| number   | `Double`            |
+| string   | `String`            |
+| boolean  | `Boolean`           |
+| nil      | `null`              |
