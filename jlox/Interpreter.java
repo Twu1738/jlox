@@ -135,6 +135,14 @@ public class Interpreter implements Expr.Visitor<Object> {
                         "Operands must be two numbers or at least one string");
             case SLASH:
                 checkNumberOperands(expr.operator, left, right);
+
+                // challenge 3:
+                // throws an error when dividing by 0
+                if ((double) right == 0) {
+
+                    throw new RuntimeError(expr.operator,
+                            "Division by Zero is not allowed");
+                }
                 return (double) left / (double) right;
             case STAR:
                 checkNumberOperands(expr.operator, left, right);
