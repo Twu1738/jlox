@@ -18,7 +18,7 @@ Start the REPL (type Lox code line by line, Ctrl+D to exit):
 java -cp out jlox.Lox
 ```
 
-Run a Lox file:
+Run a Lox file (test.txt is my test file, replace it with whatever your lox code is in):
 
 ```bash
 java -cp out jlox.Lox test.txt
