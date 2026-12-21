@@ -4,6 +4,26 @@ A tree-walk interpreter for the Lox language, written in Java.
 
 Throughout this project I am going to be following the book: [Crafting Interpreters](https://craftinginterpreters.com/) by Robert Nystrom.
 
+## Running
+
+Compile from the project root:
+
+```bash
+javac -d out jlox/*.java
+```
+
+Start the REPL (type Lox code line by line, Ctrl+D to exit):
+
+```bash
+java -cp out jlox.Lox
+```
+
+Run a Lox file:
+
+```bash
+java -cp out jlox.Lox test.txt
+```
+
 ## Progress
 
 - [✅] Chapter 4: Scanning
