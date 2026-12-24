@@ -47,6 +47,8 @@ This allows us to add new operations quickly without having to touch any of the 
 
 However, it becomes a pain when adding new types as we would have to implement a new method for that type in every existing visitor.
 
+---
+
 ### How to connect Lox's dynamic typing and Java's static typing
 
 We can represent Lox's values using java's `Object` class as every boxed type extends it and the object's type is checked at run time.
@@ -67,7 +69,43 @@ Working with a Lox value:
 3. **Cast** it to that type so Java lets us use it e.g. `(double)right`
 4. **Guard** the cast: before casting, check the type and throw a Lox `RuntimeError` if it's wrong, e.g. `-"hi"` gives "Operand must be a number." with a line number instead of crashing Java with a `ClassCastException`
 
+---
+
 ### Truthiness
 
 - `false` and `nil` are falsy
 - everything else is truthy, including `0` and `""`
+
+---
+
+### Scope and Environments
+
+An `Environment` is a map of variable names to values. Each `{ }` block creates a new one that holds a reference to its parent (the scope it sits inside), forming a chain:
+
+```
+[ block ]  →  [ outer block ]  →  [ global ]
+```
+
+- **Declaring** (`var a = 1;`) always creates the variable in the current scope
+- **Reading** (`a`) starts at the current scope and walks up the chain until it finds the name
+- **Assigning** (`a = 2;`) walks up the same way, and updates the first one it finds
+- If the name isn't found anywhere in the chain, it's a `RuntimeError`
+
+When a block ends, we go back to using its parent environment, so the block's variables are gone.
+
+---
+
+### Shadowing
+
+Shadowing is when an inner scope declares a variable with the same name as one in an outer scope. The inner one hides the outer one until the block ends:
+
+```
+var a = "outer";
+{
+    var a = "inner";
+    print a; // inner
+}
+print a; // outer
+```
+
+This works because the lookup stops at the first match, so it never reaches the outer variable. The outer variable is hidden, not changed.
