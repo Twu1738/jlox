@@ -4,6 +4,7 @@ import java.util.List;
 
 public class Interpreter implements Expr.Visitor<Object>, Stmt.Visitor<Void> {
 
+    private static final Object UNINITIALIZED = new Object();
     private Environment environment = new Environment();
 
     void interpret(List<Stmt> statements) {
@@ -63,9 +64,16 @@ public class Interpreter implements Expr.Visitor<Object>, Stmt.Visitor<Void> {
         return null;
     }
 
+    // challenge 2:
+    // runtime error if a variable was declared but never given a value,
+    // UNINITIALIZED is used since null already means nil
     @Override
     public Object visitVariableExpr(Expr.Variable expr) {
-        return environment.get(expr.name);
+        Object val = environment.get(expr.name);
+        if (val == UNINITIALIZED) {
+            throw new RuntimeError(expr.name, "Variable not initialized.");
+        }
+        return val;
     }
 
     private void checkNumberOperand(Token operator, Object operand) {
@@ -140,7 +148,7 @@ public class Interpreter implements Expr.Visitor<Object>, Stmt.Visitor<Void> {
 
     @Override
     public Void visitVarStmt(Stmt.Var stmt) {
-        Object value = null;
+        Object value = UNINITIALIZED;
         if (stmt.initializer != null) {
             value = evaluate(stmt.initializer);
         }
