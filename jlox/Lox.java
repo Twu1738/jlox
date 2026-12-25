@@ -30,7 +30,7 @@ public class Lox {
         byte[] bytes = Files.readAllBytes(Paths.get(path));
 
         // decodes the array of bytes into text, then runs it
-        run(new String(bytes, Charset.defaultCharset()));
+        run(new String(bytes, Charset.defaultCharset()), false);
 
         // code 65 - input was bad
         if (hadError)
@@ -52,16 +52,16 @@ public class Lox {
             String line = reader.readLine();
             if (line == null)
                 break;
-            run(line);
+            run(line, true);
             hadError = false;
         }
     }
 
-    private static void run(String source) {
+    private static void run(String source, boolean isRepl) {
         Scanner scanner = new Scanner(source);
         List<Token> tokens = scanner.scanTokens();
 
-        Parser parser = new Parser(tokens);
+        Parser parser = new Parser(tokens, isRepl);
         List<Stmt> statements = parser.parse();
 
         // stop if there was a syntax error

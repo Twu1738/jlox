@@ -19,10 +19,12 @@ public class Parser {
     }
 
     private final List<Token> tokens;
+    private final boolean isRepl;
     private int current = 0;
 
-    Parser(List<Token> tokens) {
+    Parser(List<Token> tokens, boolean isRepl) {
         this.tokens = tokens;
+        this.isRepl = isRepl;
     }
 
     private Expr expression() {
@@ -51,10 +53,16 @@ public class Parser {
         return expressionStatement();
     }
 
+    // challenge 1: in REPL, pure expressions get evaluated
+    // instead of showing as a missing semi-colon error
     private Stmt expressionStatement() {
         Expr expr = expression();
-        consume(SEMICOLON, "Expect ';' after expression.");
-        return new Stmt.Expression(expr);
+        if (this.isRepl && isAtEnd()) {
+            return new Stmt.Print(expr);
+        } else {
+            consume(SEMICOLON, "Expect ';' after expression.");
+            return new Stmt.Expression(expr);
+        }
     }
 
     private List<Stmt> block() {
