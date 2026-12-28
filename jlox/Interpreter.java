@@ -48,6 +48,8 @@ public class Interpreter implements Expr.Visitor<Object>, Stmt.Visitor<Void> {
 
     @Override
     public Object visitLogicalExpr(Expr.Logical expr) {
+        // left is already evaluated, so 1 < 3 gives true and 3 < 1 gives false
+        // it is an Object as some values are not booleans, e.g. "hi" or nil
         Object left = evaluate(expr.left);
 
         if (expr.operator.type == TokenType.OR) {
@@ -170,6 +172,15 @@ public class Interpreter implements Expr.Visitor<Object>, Stmt.Visitor<Void> {
         }
 
         environment.define(stmt.name.lexeme, value);
+        return null;
+    }
+
+    @Override
+    public Void visitWhileStmt(Stmt.While stmt) {
+        while (isTruthy(evaluate(stmt.condition))) {
+            execute(stmt.body);
+        }
+
         return null;
     }
 
