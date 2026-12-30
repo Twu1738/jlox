@@ -51,6 +51,8 @@ public class Parser {
             return printStatement();
         if (match(WHILE))
             return whileStatement();
+        if (match(BREAK))
+            return breakStatement();
         if (match(LEFT_BRACE))
             return new Stmt.Block(block());
 
@@ -202,6 +204,12 @@ public class Parser {
         Stmt body = statement();
 
         return new Stmt.While(condition, body);
+    }
+
+    private Stmt breakStatement() {
+        Token keyword = previous();
+        consume(SEMICOLON, "Expect ';' after break");
+        return new Stmt.Break(keyword);
     }
 
     // equality → comparison ( ( "!=" | "==" ) comparison )*
