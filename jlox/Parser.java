@@ -21,6 +21,7 @@ public class Parser {
 
     private final List<Token> tokens;
     private int current = 0;
+    private boolean inLoop = false;
 
     Parser(List<Token> tokens) {
         this.tokens = tokens;
@@ -31,12 +32,14 @@ public class Parser {
     }
 
     private Stmt declaration() {
+        boolean previous = inLoop;
         try {
             if (match(VAR))
                 return varDeclaration();
 
             return statement();
         } catch (ParseError error) {
+            inLoop = previous;
             synchronize();
             return null;
         }
@@ -63,6 +66,8 @@ public class Parser {
     // starting from body -> incrementer ->
     // condition (turns into while loop) -> block (creates scope)
     private Stmt forStatement() {
+        boolean previous = inLoop;
+        inLoop = true;
         consume(LEFT_PAREN, "Expect '(' after 'for'");
 
         Stmt initializer;
@@ -102,8 +107,8 @@ public class Parser {
             body = new Stmt.Block(Arrays.asList(initializer, body));
         }
 
+        inLoop = previous;
         return body;
-
     }
 
     private Stmt ifStatement() {
@@ -198,15 +203,21 @@ public class Parser {
     }
 
     private Stmt whileStatement() {
+        boolean previous = inLoop;
+        inLoop = true;
         consume(LEFT_PAREN, "Expect '(' after 'while'.");
         Expr condition = expression();
         consume(RIGHT_PAREN, "Expect ')' after condition.");
         Stmt body = statement();
 
+        inLoop = previous;
         return new Stmt.While(condition, body);
     }
 
     private Stmt breakStatement() {
+        if (!inLoop) {
+            throw error(previous(), "Can't use 'break' outside of a loop.");
+        }
         Token keyword = previous();
         consume(SEMICOLON, "Expect ';' after break");
         return new Stmt.Break(keyword);
