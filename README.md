@@ -109,3 +109,33 @@ print a; // outer
 ```
 
 This works because the lookup stops at the first match, so it never reaches the outer variable. The outer variable is hidden, not changed.
+
+---
+
+### Desugaring
+
+**Syntactic sugar** is syntax that makes code nicer to write but doesn't add anything new.
+
+**Desugaring** is turning the syntactic sugar into simpler syntax the interpreter already supports.
+
+`for` loops are sugar for a `while` loop, so there is no `Stmt.For`. The parser turns this:
+
+```
+for (var i = 0; i < 3; i = i + 1) print i;
+```
+
+into this:
+
+```
+{
+    var i = 0;
+    while (i < 3) {
+        print i;
+        i = i + 1;
+    }
+}
+```
+
+We start off with just the real body, then wrap it with the increment so it always runs at the end of each iteration, then wrap it inside a while loop with the condition, and then wrap that in a block with the initializer to create the scope.
+
+This means the interpreter needed no changes to support `for` loops.
