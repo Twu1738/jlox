@@ -31,7 +31,7 @@ java -cp out jlox.Lox <file_name>
 - [✅] Chapter 6: Parsing Expressions
 - [✅] Chapter 7: Evaluating Expressions
 - [✅] Chapter 8: Statements and State
-- [ ] Chapter 9: Control Flow
+- [✅] Chapter 9: Control Flow
 - [ ] Chapter 10: Functions
 - [ ] Chapter 11: Resolving and Binding
 - [ ] Chapter 12: Classes
