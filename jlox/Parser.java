@@ -57,6 +57,9 @@ public class Parser {
         return expressionStatement();
     }
 
+    // basically ontinuously wraps the previous layer
+    // starting from body -> incrementer ->
+    // condition (turns into while loop) -> block (creates scope)
     private Stmt forStatement() {
         consume(LEFT_PAREN, "Expect '(' after 'for'");
 
