@@ -1,3 +1,4 @@
+// prints the first 21 numbers of the fibonacci sequence
 var a = 0;
 var temp;
 
