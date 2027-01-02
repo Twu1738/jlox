@@ -139,3 +139,7 @@ into this:
 We start off with just the real body, then wrap it with the increment so it always runs at the end of each iteration, then wrap it inside a while loop with the condition, and then wrap that in a block with the initializer to create the scope.
 
 This means the interpreter needed no changes to support `for` loops.
+
+### Function Environments
+
+We create a new environment when a function is **called**, not when it's declared, because otherwise recursion wouldn't work. If every call shared the same environment, each call would overwrite the values of the one before it, and we wouldn't be able to keep track of anything.
