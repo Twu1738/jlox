@@ -143,3 +143,13 @@ This means the interpreter needed no changes to support `for` loops.
 ### Function Environments
 
 We create a new environment when a function is **called**, not when it's declared, because otherwise recursion wouldn't work. If every call shared the same environment, each call would overwrite the values of the one before it, and we wouldn't be able to keep track of anything.
+
+```
+fun count(n) {
+    if (n > 1) count(n - 1);
+    print n;
+}
+count(3); // 1, 2, 3
+```
+
+Each call has its own `n`. With one shared environment, this would print 1, 1, 1 instead.
